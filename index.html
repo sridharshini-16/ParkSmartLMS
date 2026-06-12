@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart LMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i data-lucide="parking-circle"></i>
+                <h1>ParkSmart LMS</h1>
+            </div>
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Floors</a>
+                <a href="#">Entry / Exit</a>
+                <a href="#">Analytics</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Stats Row -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Total spots</div>
+                    <div class="stat-value">90</div>
+                    <div class="stat-desc">Across 3 floors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Occupied</div>
+                    <div class="stat-value" id="occupied-val">0</div>
+                    <div class="stat-desc" id="occupied-desc">0% full</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Available</div>
+                    <div class="stat-value text-green" id="available-val">90</div>
+                    <div class="stat-desc" id="available-desc">Open right now</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Active tickets</div>
+                    <div class="stat-value" id="tickets-val">0</div>
+                    <div class="stat-desc">Vehicles inside</div>
+                </div>
+            </section>
+
+            <!-- Middle Row -->
+            <section class="middle-grid">
+                <div class="panel">
+                    <h2 class="panel-title">DISPLAY BOARD</h2>
+                    <div class="panel-content board">
+                        <div class="board-header">PARKSMART — LIVE AVAILABILITY</div>
+                        <div class="floor-row">
+                            <div class="floor-name">Floor 1</div>
+                            <div class="floor-stats">
+                                <span class="stat-item"><span class="icon">🏍️</span> <span id="f1-moto" class="text-green">10/10</span></span>
+                                <span class="stat-item"><span class="icon">🚗</span> <span id="f1-car" class="text-green">15/15</span></span>
+                                <span class="stat-item"><span class="icon">🚚</span> <span id="f1-truck" class="text-green">5/5</span></span>
+                            </div>
+                        </div>
+                        <div class="floor-row">
+                            <div class="floor-name">Floor 2</div>
+                            <div class="floor-stats">
+                                <span class="stat-item"><span class="icon">🏍️</span> <span id="f2-moto" class="text-green">10/10</span></span>
+                                <span class="stat-item"><span class="icon">🚗</span> <span id="f2-car" class="text-green">15/15</span></span>
+                                <span class="stat-item"><span class="icon">🚚</span> <span id="f2-truck" class="text-green">5/5</span></span>
+                            </div>
+                        </div>
+                        <div class="floor-row">
+                            <div class="floor-name">Floor 3</div>
+                            <div class="floor-stats">
+                                <span class="stat-item"><span class="icon">🏍️</span> <span id="f3-moto" class="text-green">10/10</span></span>
+                                <span class="stat-item"><span class="icon">🚗</span> <span id="f3-car" class="text-green">15/15</span></span>
+                                <span class="stat-item"><span class="icon">🚚</span> <span id="f3-truck" class="text-green">5/5</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">LIVE ACTIVITY LOG</h2>
+                    <div class="panel-content log-container">
+                        <div id="activity-log">
+                            <div class="log-entry">
+                                <span class="log-time">00:00</span>
+                                <span class="log-msg text-blue">System initialized. Floors: 3. Total spots: 90.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Row -->
+            <section class="panel simulation-panel">
+                <h2 class="panel-title">SIMULATION</h2>
+                <div class="panel-content simulation">
+                    <p>Auto-simulation drives random vehicles in and out to fill the lot naturally. Toggle it on to watch the system work in real time.</p>
+                    <div class="sim-actions">
+                        <button id="btn-sim" class="btn">
+                            <i data-lucide="play" class="btn-icon"></i>
+                            <span id="sim-text">Start simulation</span>
+                        </button>
+                        <button id="btn-arrival" class="btn">
+                            <i data-lucide="log-in" class="btn-icon"></i>
+                            <span>One arrival</span>
+                        </button>
+                        <button id="btn-departure" class="btn">
+                            <i data-lucide="log-out" class="btn-icon"></i>
+                            <span>One departure</span>
+                        </button>
+                        <button id="btn-reset" class="btn">
+                            <i data-lucide="refresh-cw" class="btn-icon"></i>
+                            <span>Reset all</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
